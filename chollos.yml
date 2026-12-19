@@ -1,0 +1,46 @@
+name: Vigilante de chollos
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "run = normal | test = notificacion de prueba | inspect = diagnostico de los feeds"
+        default: "run"
+
+concurrency:
+  group: chollos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restaurar historial de chollos vistos
+        uses: actions/cache@v4
+        with:
+          path: state/seen.json
+          key: seen-${{ github.run_id }}
+          restore-keys: seen-
+
+      - name: Ejecutar vigilante
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          MODO: ${{ github.event.inputs.modo || 'run' }}
+        run: |
+          case "$MODO" in
+            test)    python chollos.py --test ;;
+            inspect) python chollos.py --inspect ;;
+            *)       python chollos.py --state state/seen.json ;;
+          esac
