@@ -1,0 +1,89 @@
+{
+  "_ayuda": "Edita los precios maximos (max_price) con lo que veas en Keepa/Idealo. Son valores de partida, el mercado de RAM y SSD esta muy cambiante.",
+
+  "ntfy_server": "https://ntfy.sh",
+  "base_url": "https://www.chollometro.com",
+
+  "_feeds": "Se prueban en orden hasta que uno funcione. Si ninguno va, ejecuta 'inspect' y pega aqui la URL correcta del feed RSS.",
+  "feeds": {
+    "new": ["/rss/new", "/rss/nuevos", "/rss/all", "/rss/todas"],
+    "hot": ["/rss/hot", "/rss/hottest", "/rss"]
+  },
+
+  "min_discount_pct": 25,
+  "min_margin_eur": 15,
+  "resale_factor": 0.9,
+  "confirm_temperature": 100,
+  "max_notifications_per_run": 6,
+
+  "skip_untrusted_merchants": true,
+  "trusted_merchants": [
+    "amazon", "pccomponentes", "mediamarkt", "el corte ingles", "coolmod", "pcbox",
+    "fnac", "worten", "carrefour", "neobyte", "aussar", "ldlc",
+    "samsung", "logitech", "kingston", "crucial", "sony", "corsair", "razer", "hyperx"
+  ],
+
+  "exclude_words": [
+    "reacondicionado", "renewed", "restaurado", "segunda mano", "open box", "caja abierta",
+    "importacion", "aliexpress", "falso", "replica"
+  ],
+
+  "watch": [
+    {
+      "name": "SSD 500GB",
+      "search": "SSD 500GB",
+      "must": [["ssd", "nvme", "m.2"], ["500gb", "500 gb", "512gb", "512 gb"]],
+      "exclude": ["portatil", "laptop", "ordenador", "sobremesa", "mini pc", "tablet", "consola", "ps5", "xbox", "steam deck", "movil"],
+      "min_price": 20,
+      "max_price": 55
+    },
+    {
+      "name": "SSD 1TB",
+      "search": "SSD 1TB",
+      "must": [["ssd", "nvme", "m.2"], ["1tb", "1 tb", "1000gb", "1000 gb"]],
+      "exclude": ["portatil", "laptop", "ordenador", "sobremesa", "mini pc", "tablet", "consola", "ps5", "xbox", "steam deck", "movil"],
+      "min_price": 30,
+      "max_price": 90
+    },
+    {
+      "name": "SSD 2TB",
+      "search": "SSD 2TB",
+      "must": [["ssd", "nvme", "m.2"], ["2tb", "2 tb", "2000gb", "2000 gb"]],
+      "exclude": ["portatil", "laptop", "ordenador", "sobremesa", "mini pc", "tablet", "consola", "ps5", "xbox", "steam deck", "movil"],
+      "min_price": 60,
+      "max_price": 170
+    },
+    {
+      "name": "RAM DDR4 16GB",
+      "search": "RAM DDR4 16GB",
+      "must": [["ddr4"], ["16gb", "16 gb", "2x8", "2 x 8"]],
+      "exclude": ["ddr5", "portatil", "laptop", "ordenador", "sobremesa completo", "pc gaming", "mini pc"],
+      "min_price": 20,
+      "max_price": 75
+    },
+    {
+      "name": "RAM DDR4 32GB",
+      "search": "RAM DDR4 32GB",
+      "must": [["ddr4"], ["32gb", "32 gb", "2x16", "2 x 16"]],
+      "exclude": ["ddr5", "portatil", "laptop", "ordenador", "sobremesa completo", "pc gaming", "mini pc"],
+      "min_price": 40,
+      "max_price": 135
+    },
+    {
+      "name": "Raton/teclado de marca",
+      "search": "raton teclado gaming",
+      "must": [["raton", "teclado", "mouse", "keyboard"], ["logitech", "razer", "corsair", "keychron", "steelseries", "hyperx", "roccat", "asus rog"]],
+      "exclude": ["funda", "alfombrilla", "pack de", "ipad"],
+      "min_price": 30,
+      "max_price": 90
+    },
+    {
+      "name": "Auriculares/cascos de marca",
+      "search": "auriculares cascos",
+      "must": [["auriculares", "cascos", "casco", "headset", "headphones"], ["sony", "bose", "jabra", "sennheiser", "hyperx", "logitech", "steelseries", "corsair", "razer", "jbl", "soundcore"]],
+      "exclude": ["repuesto", "almohadillas", "funda", "soporte"],
+      "min_price": 35,
+      "max_price": 230
+    }
+  ]
+}
